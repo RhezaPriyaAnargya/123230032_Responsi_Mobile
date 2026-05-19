@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'login_page.dart';
+import 'package:hive_flutter/hive_flutter.dart';
+
 
 class ProfilePage extends StatefulWidget {
   const ProfilePage({Key? key}) : super(key: key);
@@ -11,7 +13,7 @@ class ProfilePage extends StatefulWidget {
 
 class _ProfilePageState extends State<ProfilePage> {
   String _username = '';
-  
+
 
   @override
   void initState() {
@@ -26,6 +28,7 @@ class _ProfilePageState extends State<ProfilePage> {
       _username = prefs.getString('username') ?? 'Guest';
     });
   }
+  
 
   // Fungsi Logout
   Future<void> _logout() async {
@@ -74,8 +77,9 @@ class _ProfilePageState extends State<ProfilePage> {
               const SizedBox(height: 32),
               
               // Kesan dan Pesan
+            
               const Text(
-                'Kesan: Praktikumnya menantang tapi seru karena bisa bikin aplikasi beneran',
+                'K',
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 16, color: Colors.white70, height: 1.5),
               ),
